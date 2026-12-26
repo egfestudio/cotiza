@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cotiza tu evento EGF</title>
+<meta name="description" content="Responde unas preguntas y recibe una cotización hecha a tu medida. Marca personal, bodas, XV años, bautizos y graduaciones.">
+<meta property="og:title" content="Cotiza tu evento con Efraín González Fotografía">
+<meta property="og:description" content="Responde unas preguntas y recibe una cotización hecha a tu medida. Marca personal, bodas, XV años, bautizos y graduaciones.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#14020a">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ink:#fff;--mute:rgba(255,255,255,.72);--glass:rgba(255,255,255,.09);--edge:rgba(255,255,255,.22)}
+*{box-sizing:border-box;min-width:0}
+html,body{min-height:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 Jost,system-ui,sans-serif;overflow-x:clip;background:#14020a;
+ background:radial-gradient(90% 60% at 10% 0%,#a30f1c 0%,transparent 60%),radial-gradient(70% 50% at 100% 100%,#5a0716 0%,transparent 65%),linear-gradient(170deg,#2a0409 0%,#0a0103 55%,#000 100%);background-attachment:fixed}
+h1,h2{font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.glass{position:relative;background:linear-gradient(150deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.06) 45%,rgba(255,255,255,.03) 100%);border:1px solid var(--edge);border-radius:28px;backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;max-width:720px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,5vw) max(18px,env(safe-area-inset-bottom));gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top .b{display:flex;align-items:center;gap:10px;font-size:15px;color:#fff}
+.top img{height:36px;width:auto}
+.top span{font-size:14px;color:var(--mute)}
+.bar{height:4px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:14px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#fff;border-radius:4px;transition:width .4s}
+.card{padding:clamp(24px,5vw,44px);align-self:center;animation:in .5s cubic-bezier(.2,.8,.2,1) both;overflow:hidden}
+.card.still{animation:none}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:55%;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);pointer-events:none}
+.card::after{content:"";position:absolute;left:8%;right:8%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);pointer-events:none}
+.card>*{position:relative}
+.card .step{display:inline-block;margin-bottom:14px;font-size:14px;color:var(--mute)}
+.card h2{font-weight:400}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card h2{font-size:clamp(28px,5.4vw,40px);margin-bottom:10px}
+.help{color:var(--mute);margin:0 0 22px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:12px 16px;text-align:left;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.18);transition:transform .12s ease,background .2s,border-color .2s}
+.opt:hover{background:rgba(255,255,255,.12)}
+.opt:active{transform:scale(.97)}
+.opt[aria-pressed=true]{background:rgba(255,255,255,.2);border-color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 0 0 1px #fff;animation:pop .22s ease}
+.opt[aria-pressed=true] .k{background:#fff;color:#8a0c1c;border-color:#fff}
+.opt .p{margin-left:auto;flex:none;font-size:15px;color:var(--mute)}
+.opt[aria-pressed=true] .p{color:#fff}
+@keyframes pop{50%{transform:scale(1.02)}}
+.opt .k{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 4px;border:1px solid currentColor;border-radius:8px;font-size:13px;opacity:.8}
+.opt .k.e{border:0;font-size:24px;opacity:1;min-width:34px;height:34px}
+.opt[aria-pressed=true] .k.e{background:transparent}
+.lnk{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.lnk span{flex:0 0 92px;color:var(--mute);font-size:15px}
+.lnk input{flex:1}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:10px;padding:12px 16px;border-radius:14px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.12)}
+.qrow span{flex:1 1 140px}
+.step2{display:flex;align-items:center;gap:8px}
+.pm{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);font-size:22px;line-height:1}
+.pm:active{transform:scale(.94)}
+.step2 input{width:70px;text-align:center}
+.qrow label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute)}
+.qrow input{width:84px;font:inherit;font-size:18px;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px}
+.qrow b{min-width:70px;text-align:right;font-weight:600}
+.opt small{display:block;font-size:14px;opacity:.75}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;font-size:20px;color:#fff;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:14px 16px}
+input::placeholder,textarea::placeholder{color:rgba(255,255,255,.5)}
+input:focus,textarea:focus{outline:none;border-color:#fff;background:rgba(255,255,255,.12)}
+input[type=date]{color-scheme:dark;min-height:56px}
+textarea{min-height:130px;resize:vertical;font-size:18px}
+.follow{margin-top:14px}
+.more{display:inline-block;margin-top:16px;color:#fff;font-size:15px}
+.nav{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.btn{min-height:50px;padding:0 24px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn.go{background:#fff;color:#7a0a1e;border-color:#fff;font-weight:600}
+.btn[disabled]{opacity:.4;cursor:default}
+.hint{font-size:13px;color:var(--mute)}
+.intro{text-align:center;padding-block:clamp(34px,7vw,56px)}
+.halo{position:relative;width:min(250px,60vw);aspect-ratio:1;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+.halo img{width:72%;height:auto;display:block}
+.ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.intro h2{font-size:clamp(40px,8vw,56px);font-weight:400}
+.intro .types{margin:14px 0 0;color:var(--mute);font-size:15px;letter-spacing:.02em}
+.intro .btn{margin-top:28px;min-width:220px;min-height:56px;font-size:18px}
+.intro .time{margin-top:14px;font-size:14px;color:var(--mute)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;animation:float 18s ease-in-out infinite alternate}
+.bg .o1{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgba(220,30,45,.55),transparent 65%)}
+.bg .o2{width:60vmax;height:60vmax;right:-25vmax;bottom:-25vmax;background:radial-gradient(circle,rgba(130,8,35,.55),transparent 65%);animation-duration:24s}
+.bg .o3{width:30vmax;height:30vmax;right:5vw;top:5vh;background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%);animation-duration:14s}
+@keyframes float{to{transform:translate(4vmax,3vmax) scale(1.08)}}
+.bg img{position:absolute;width:120vmin;right:-30vmin;bottom:-30vmin;opacity:.06;transform:rotate(-12deg)}
+.night{display:flex;align-items:center;gap:18px;margin:4px 0 22px}
+.night svg{flex:none;width:clamp(120px,32vw,150px);height:auto;overflow:visible}
+.night b{display:block;font-size:clamp(22px,4.6vw,28px);font-weight:600;line-height:1.15}
+.night span{display:block;color:var(--mute);font-size:16px;margin-top:4px}
+.wave{transform-origin:96px 104px;animation:wave 1.8s ease-in-out infinite}
+@keyframes wave{0%,60%,100%{transform:rotate(0)}15%,45%{transform:rotate(14deg)}30%{transform:rotate(-8deg)}}
+</style>
+<div class="bg" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><img src="icono.png" alt=""></div>
+<div class="app">
+  <header>
+    <div class="top"><span class="b"><img src="icono.png" alt="">Efraín González Fotografía</span><span id="count"></span></div>
+    <div class="bar"><i id="prog"></i></div>
+  </header>
+  <main id="stage" style="display:grid"></main>
+  <footer class="nav">
+    <button class="btn" id="back" type="button">Atrás</button>
+    <button class="btn go" id="next" type="button">Continuar</button>
+  </footer>
+</div>
+
+<style>
+.gifts{margin:4px 0 24px}
+.gifts h3{color:#fff!important;font-size:18px!important;font-weight:600!important}
+.gift{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(255,255,255,.15)}
+.gift svg{flex:none;width:28px;height:28px;margin-top:2px}
+.gift b{display:block;font-size:21px;font-weight:600;line-height:1.2}
+.gift span{font-size:15px;color:var(--mute)}
+.list{list-style:none;margin:0 0 22px;padding:0}
+.list li{padding:10px 0;border-top:1px solid rgba(255,255,255,.15);display:flex;justify-content:space-between;gap:14px}
+.list li span:first-child{color:var(--mute)}
+.list li span:last-child{text-align:right}
+.final h3{font-size:15px;font-weight:500;color:var(--mute);margin:0 0 8px}
+.small{font-size:14px;color:var(--mute);margin:12px 0 0}
+</style>
+
+<script type="module">
+{
+const WA = "526143020525", WA_SHOW = "614 302 0525";
+const BOOK_URL = "https://www.facebook.com/share/1GakYJ6yqW/?mibextid=wwXIfr";
+const CANVA_URL = "https://www.instagram.com/reel/DI4vzGmyOAE/?igsh=bnNvcXVldm5yMTV0";
+const fmt = n => "$" + n.toLocaleString("es-MX");
+const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" stroke-opacity=".5"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>`;
+const NIGHT = `<div class="night"><svg viewBox="0 0 160 104" aria-hidden="true">
+  <circle cx="52" cy="56" r="44" fill="rgba(255,255,255,.10)" stroke="#fff" stroke-width="3"/>
+  <circle cx="52" cy="56" r="37" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1"/>
+  <g stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M52 16v7M52 89v7M12 56h7M85 56h7M24 28l4 4M80 28l-4 4M24 84l4-4M80 84l-4-4"/></g>
+  <text x="52" y="31" fill="#fff" font-size="11" font-weight="600" text-anchor="middle" font-family="Jost,sans-serif">12</text>
+  <path d="M52 56V38" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M52 56V40" stroke="#ff4d5a" stroke-width="2.4" stroke-linecap="round" transform="rotate(8 52 56)"/>
+  <circle cx="52" cy="56" r="4" fill="#fff"/>
+  <g transform="translate(4 -40) scale(1.25)"><g class="wave">
+    <path d="M90 106c-9 0-14-7-14-15V77c0-2.5 3.6-2.5 3.6 0v8.5V64c0-2.6 3.8-2.6 3.8 0v20V60c0-2.6 3.8-2.6 3.8 0v24V62.5c0-2.6 3.8-2.6 3.8 0V88l3.5-5.5c1.6-2.4 5-.6 3.8 2L101 96c-2.3 6-6 10-11 10z" fill="#fff" stroke="#8a0c1c" stroke-width="1.2" stroke-linejoin="round"/>
+    <path d="M108 66c3 2 4.5 5 4.5 8.5M113 60c4.4 3 6.5 7.5 6.5 12.5" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none" opacity=".7"/>
+  </g></g>
+</svg><div><b>Terminamos a la medianoche</b><span>Si quieres más tiempo, dime hasta qué hora.</span></div></div>`;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const val = x => typeof x==="function" ? x() : x;
+let S = {i:0, a:{}};
+const ev = () => S.a.evento;                    // Boda, XV, Bautizo, Graduacion, otro
+const is = (...k) => () => k.includes(ev());
+const NO = {id:"Ninguno", t:"No, gracias"};
+
+const STEPS = [
+  {id:"intro"},
+  {id:"evento", label:"Evento", q:"¿Qué quieres cotizar?", type:"one", opts:[
+    {id:"Marca personal",t:"Marca personal",s:"Contenido para tu negocio o tu marca",e:"📱"},
+    {id:"Boda",t:"Boda",e:"💍"},{id:"XV",t:"XV años",e:"👑"},{id:"Bautizo",t:"Bautizo",e:"👼"},{id:"Graduacion",t:"Graduación",e:"🎓"},{id:"otro",t:"Otro",e:"✨"}],
+    follow:{when:"otro",id:"eventoOtro",ph:"¿Qué evento es?"}},
+
+  {id:"nombre", label:()=>ev()==="Boda"?"Novia":"A nombre de", type:"text", ph:"Escribe aquí",
+    q:()=>({Boda:"¿Cómo se llama la novia?",XV:"¿Cómo se llama la quinceañera?",Bautizo:"¿Cómo se llama quien se va a bautizar?",Graduacion:"¿Cómo te llamas?","Marca personal":"¿Cómo te llamas?"})[ev()]||"¿A nombre de quién hacemos la cotización?",
+    help:()=>({Bautizo:"Si son varios, escribe todos los nombres.",Graduacion:"Si cotizas para un grupo, pon tu nombre y el de tu escuela."})[ev()]||""},
+  {id:"novio", only:is("Boda"), label:"Novio", type:"text", ph:"Escribe aquí", q:"¿Cómo se llama el novio?"},
+
+  // ---- Marca personal (cualificación)
+  {id:"mnegocio", only:is("Marca personal"), label:"Negocio", q:"¿A qué te dedicas?", help:"Tu profesión o el nombre de tu negocio.", type:"text", ph:"Ej. Abogada, Restaurante La Casona…"},
+  {id:"mdolor", only:is("Marca personal"), label:"Lo que le frena", q:"¿Qué es lo que más te frena hoy con tus redes?", help:"Puedes elegir varias.", type:"many", opts:[
+    {id:"Sin tiempo",t:"No tengo tiempo para crear contenido"},{id:"Sin clientes",t:"Publico, pero no me llegan clientes"},{id:"No sé qué publicar",t:"No sé qué publicar"},
+    {id:"Pena a cámara",t:"Me da pena salir a cámara"},{id:"No se ve profesional",t:"Mi contenido no se ve profesional"},{id:"otro",t:"Otra cosa"}],
+    follow:{when:"otro",id:"mdolorOtro",ph:"Cuéntame qué te frena"}},
+  {id:"mmeta", only:is("Marca personal"), label:"Metas", q:"¿Qué te gustaría lograr en los próximos 3 meses?", help:"Puedes elegir varias.", type:"many", opts:[
+    {id:"Más clientes",t:"Conseguir más clientes"},{id:"Ser referente",t:"Que me reconozcan como experto en lo mío"},{id:"Lanzar algo",t:"Lanzar un producto o servicio"},{id:"Ordenar redes",t:"Tener mis redes ordenadas y activas"},{id:"otro",t:"Otra meta"}],
+    follow:{when:"otro",id:"mmetaOtro",ph:"¿Cuál es tu meta?"}},
+  {id:"mredes", only:is("Marca personal"), label:"Redes", q:"¿En qué redes quieres crecer?", help:"Puedes elegir varias.", type:"many", opts:[
+    {id:"Instagram",t:"Instagram"},{id:"TikTok",t:"TikTok"},{id:"Facebook",t:"Facebook"},{id:"YouTube",t:"YouTube"},{id:"LinkedIn",t:"LinkedIn"},{id:"otro",t:"Otra"}],
+    follow:{when:"otro",id:"mredesOtro",ph:"¿Cuál?"}},
+  {id:"mlinks", only:is("Marca personal"), label:"Sus redes", type:"links", q:"¿Me compartes tus redes?", help:"Tu usuario o el link de cada una. Así reviso qué contenido estás haciendo y cómo te está funcionando."},
+  {id:"mpresupuesto", only:is("Marca personal"), label:"Presupuesto mensual", q:"¿Cuánto tienes pensado invertir al mes?", type:"one", opts:[
+    {id:"$8,000 a $12,000",t:"De $8,000 a $12,000"},{id:"$12,000 a $16,000",t:"De $12,000 a $16,000"},{id:"$16,000 a $20,000",t:"De $16,000 a $20,000"},{id:"Más de $20,000",t:"Más de $20,000"}]},
+  {id:"minicio", only:is("Marca personal"), label:"Quiere empezar", q:"¿Cuándo te gustaría empezar?", type:"one", opts:[
+    {id:"Este mes",t:"Este mes"},{id:"El próximo mes",t:"El próximo mes"},{id:"En 2 o 3 meses",t:"En 2 o 3 meses"}]},
+  {id:"morigen", only:is("Marca personal"), label:"Nos conoció por", q:"¿Cómo nos conociste?", type:"one", opts:[
+    {id:"Instagram",t:"Instagram"},{id:"Facebook",t:"Facebook"},{id:"TikTok",t:"TikTok"},{id:"ref",t:"Me recomendó alguien"},{id:"trabajo",t:"Vi un trabajo que hicieron"},{id:"otro",t:"Otro"}],
+    follow:{when:["ref","trabajo","otro"],id:"morigenOtro",ph:"¿Quién o cuál?"}},
+
+  {id:"fecha", only:()=>ev()!=="Marca personal", label:"Fecha", type:"date", help:"Con esto reviso que la fecha esté disponible.",
+    q:()=>({Boda:"¿En qué fecha es su boda?",XV:"¿En qué fecha son tus XV?",Bautizo:"¿En qué fecha es el bautizo?",Graduacion:"¿En qué fecha es tu graduación?"})[ev()]||"¿En qué fecha es tu evento?"},
+  {id:"servicio", only:()=>ev()!=="Marca personal", label:"Servicio", q:"¿Fotografía, video o ambos?", type:"one", opts:[
+    {id:"Fotografía",t:"Fotografía"},{id:"Video",t:"Video"},{id:"Fotografía y video",t:"Fotografía y video"}]},
+
+  // ---- Boda y XV
+  {id:"inicio", only:is("Boda","XV"), label:"Desde", q:"¿Desde qué momento empezamos a tomar fotos?", type:"one",
+    opts:[{id:"Maquillaje",t:"Maquillaje"},{id:"Getting ready",t:"Getting ready"},{id:"Misa",t:"Misa"},{id:"Sesión de fotos",t:"Sesión de fotos"},{id:"Solo la fiesta",t:"Solo la fiesta"}]},
+  {id:"cierre", only:is("Boda","XV"), label:"Hasta", q:"¿Necesitas que nos quedemos después de las 12?", night:true, type:"one", opts:[
+    {id:"Hasta las 12 am",t:"No, hasta las 12 está bien"},{id:"Hasta la 1 am",t:"Hasta la 1 am"},{id:"Hasta las 2 am",t:"Hasta las 2 am"},{id:"otra",t:"Otra hora"}],
+    follow:{when:"otra",id:"cierreOtro",ph:"¿Hasta qué hora?"}},
+  {id:"book", mq:"books", only:is("Boda","XV"), label:"Book", q:"¿Te gustaría nuestro Book?", help:"Un álbum impreso con tus mejores fotos.", link:[BOOK_URL,"Ver ejemplos del Book"], type:"one",
+    opts:[{id:"Sí",t:"Sí, me interesa",s:"Álbum impreso con tus mejores fotos",p:2500},{id:"No",t:"Por ahora no"}]},
+  {id:"planner", mq:"libros", only:is("Boda"), label:"My Wedding Planner", q:"¿Te gustaría nuestro libro My Wedding Planner?", help:"Una guía que creamos para ayudar a las parejas a tener su boda más organizada.", type:"one",
+    opts:[{id:"Sí",t:"Sí, me interesa",s:"Guía para organizar tu boda paso a paso",p:900},{id:"No",t:"Por ahora no"}]},
+  {id:"canva", mq:"canvas", only:is("Boda","XV"), label:"Canva", q:"¿Te gustaría algún Canva?", help:"Una de tus fotos impresa en lienzo.", link:[CANVA_URL,"Ver cómo se ve"], type:"one",
+    opts:[{id:"Sí",t:"Sí, me interesa",s:"Tu foto favorita impresa en lienzo de 50 × 75 cm",p:1000},{id:"No",t:"Por ahora no"}]},
+  {id:"extras", only:is("Boda","XV"), label:"Extras", q:"¿Quieres agregar algo más?", help:"Puedes elegir varios. Si no, marca “No, gracias”.", type:"many",
+    opts:[NO,{id:"Trash the dress",t:"Sesión Trash the dress",s:"Sesión con tu vestido después del evento, en otra locación",p:1500},{id:"Retratos black and white",t:"Retratos black and white",s:"Retratos en blanco y negro, en alta exposición, de todos los invitados que se formen",p:1500},{id:"Slide de fotos",t:"Slide de fotos",s:"Video con tus fotos y música para proyectar en tu evento",p:500},{id:"Segundo fotógrafo",t:"Segundo fotógrafo",s:"Otro fotógrafo para cubrir más ángulos y momentos",p:3000}]},
+
+  // ---- Bautizo
+  {id:"bcobertura", only:is("Bautizo"), label:"Cobertura", q:"¿Qué te gustaría que capturemos?", type:"one", opts:[
+    {id:"Solo la misa",t:"Solo la misa"},{id:"Misa y fiesta",t:"Misa y fiesta"}]},
+  {id:"bcuantos", only:is("Bautizo"), label:"Bautizados", q:"¿Cuántas personas se van a bautizar?", type:"one", opts:[
+    {id:"1",t:"1 persona",k:"1"},{id:"2",t:"2 personas",k:"2"},{id:"otro",t:"3 o más",k:"3+"}], follow:{when:"otro",id:"bcuantosOtro",ph:"¿Cuántas personas?"}},
+
+  // ---- Graduación
+  {id:"gfotos", only:is("Graduacion"), label:"Fotos", q:"¿Qué fotos te gustaría que tomemos?", help:"Puedes elegir varias.", type:"many", opts:[
+    {id:"Fotos para el título",t:"Fotos para el título"},{id:"Con toga, birrete y estola",t:"Con toga, birrete y estola"},{id:"Fotos formales",t:"Fotos formales"},{id:"En tu baile",t:"En tu baile"},{id:"En la ceremonia",t:"En la ceremonia",s:"Cuando recibes tus documentos"}]},
+  {id:"galumnos", only:is("Graduacion"), label:"Alumnos", q:"¿Para cuántos alumnos sería?", type:"one", opts:[
+    {id:"Solo para mí",t:"Solo para mí"},{id:"grupo",t:"Un grupo"},{id:"gen",t:"Toda la generación"}],
+    follow:{when:["grupo","gen"],id:"galumnosN",ph:"¿Cuántos alumnos son, más o menos?"}},
+  {id:"gpresupuesto", only:is("Graduacion"), label:"Presupuesto", q:"¿Cuánto tienes contemplado de presupuesto?", help:"Más o menos, para armarte algo que te funcione.", type:"text", ph:"Ej. $1,500 por alumno"},
+
+  // ---- Otro evento
+  {id:"ocaptura", only:is("otro"), label:"Qué capturar", q:"¿Qué te gustaría que capturemos?", help:"Cuéntame los momentos y el horario aproximado.", type:"area", ph:"Escribe aquí"},
+
+  // ---- Impresos (bautizo, graduación, otro)
+  {id:"impresos", only:is("Bautizo","Graduacion","otro"), label:"Impresos", qty:true, q:"¿Te gustaría algo impreso?", help:"Elige lo que quieras y cuántas piezas. Si no, marca “No, gracias”.", type:"many",
+    opts:()=>[NO,{id:"Fotos 4x6",t:"Fotos 4 × 6",p:15,u:"c/u"},{id:"Fotos 8x10",t:"Fotos 8 × 10",p:50,u:"c/u"},{id:"Fotos enmarcadas",t:"Fotos enmarcadas",p:300,u:"c/u"}]
+      .concat(ev()==="Graduacion"?[{id:"Bastidor",t:"Bastidor con fotografía",s:"Tu foto impresa en lienzo"},{id:"Renta de toga",t:"Renta de toga",s:"Incluye estola personalizada, 4 diseños a elegir",p:500,u:"c/u"}]:[])},
+
+  {id:"gmotivo", only:is("Graduacion"), label:"Lo que más le importa", q:"¿Qué es lo que más te importa que quede en tus fotos?", help:"Puedes elegir varias.", type:"many", opts:[
+    {id:"Con mi vestido o traje y la estola de mi escuela",t:"Verme con mi vestido o traje y la estola de mi escuela"},
+    {id:"Con mis amigos",t:"Fotos con mis amigos",s:"Las últimas que nos vamos a tomar juntos aquí"},
+    {id:"Con mi familia",t:"Fotos con mi familia",s:"Los que me acompañaron a lograr esto"},
+    {id:"otro",t:"Otra cosa"}],
+    follow:{when:"otro",id:"gmotivoOtro",ph:"Cuéntame qué más"}},
+
+  {id:"lugar", label:"Lugar", type:"one",
+    q:()=>ev()==="Marca personal" ? "¿En dónde está tu negocio?" : "¿En dónde sería tu evento?",
+    opts:[{id:"Hidalgo del Parral",t:"Hidalgo del Parral"},{id:"mun",t:"Otro municipio de Chihuahua"},{id:"edo",t:"Otro estado"}],
+    follow:{when:["mun","edo"],id:"lugarOtro",ph:"¿En qué ciudad?"}},
+  {id:"motivo", only:()=>ev()!=="Graduacion", type:"many", note:true,
+    q:()=>({Boda:"¿Qué momento de tu boda sueñas con ver en fotos para siempre?",XV:"¿Qué momento de tus XV sueñas con ver en fotos para siempre?",Bautizo:"¿Qué momento del bautizo te gustaría guardar para siempre?","Marca personal":"¿Por qué es importante para ti hacer crecer tu marca ahora?"})[ev()]||"¿Qué hace especial este evento para ti?",
+    help:"Elige los que quieras.",
+    opts:()=>{ const fiesta = S.a.inicio==="Solo la fiesta", O=(e,t)=>({id:t,t,e});
+      if(ev()==="Boda") return (fiesta ? [O("✨","Nuestra entrada a la fiesta"),O("💃","El primer vals ya como esposos"),O("🥂","El brindis"),O("💐","El ramo y la liga"),O("🎉","La fiesta con nuestros invitados")]
+        : [O("⛪","La entrada a la iglesia"),O("🥹","La cara de él al verme llegar"),O("💋","El primer beso"),O("💃","El primer vals ya como esposos"),O("👨‍👩‍👧","El abrazo con nuestras familias")]);
+      if(ev()==="XV") return [O("👑","Mi entrada"),O("💃","El vals con mi papá"),O("🪩","El baile sorpresa"),O("👨‍👩‍👧","El momento con mi familia"),O("🥳","La fiesta con mis amigos")];
+      if(ev()==="Bautizo") return [O("💧","El agua sobre su cabecita"),O("🤍","Los padrinos cargándolo"),O("👨‍👩‍👧","La familia reunida")].concat(S.a.bcobertura==="Misa y fiesta"?[O("🎉","La fiesta")]:[]);
+      if(ev()==="Marca personal") return [O("💰","Quiero vivir mejor de mi negocio"),O("🥊","Mi competencia ya está en redes y yo no"),O("🤝","Ya no quiero depender solo de recomendaciones"),O("🚀","Mi negocio está listo para crecer"),O("👨‍👩‍👧","Quiero darle más a mi familia")];
+      return [O("👨‍👩‍👧","La gente que va a estar"),O("🎉","El ambiente y la fiesta"),O("🎁","Un momento o sorpresa especial"),O("🌸","La decoración y los detalles")];
+    }},
+  {id:"fin"}
+];
+
+const KEY = "egf-cotiza-v5", DIAS = 30;
+let SAVED = null, lastStep = -1;
+function persist(){
+    if(S.i>0) try{ localStorage.setItem(KEY, JSON.stringify({t:Date.now(), s:S})); }catch(e){}
+}
+function readSaved(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)||"null");
+    if(d?.s?.v===5 && d.s.a && d.s.i>0 && STEPS[d.s.i] && Date.now()-d.t < DIAS*864e5) return d.s;
+    localStorage.removeItem(KEY); }catch(e){}
+  return null;
+}
+const shown = s => !s.only || s.only();
+const visQ = () => STEPS.filter(s=>s.type && shown(s));
+const opts = s => val(s.opts)||[];
+const isFollow = (s,v) => !!s.follow && [].concat(v??[]).some(x=>[].concat(s.follow.when).includes(x));
+const TODAY = (()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
+const qty = id => Math.max(0, parseInt((S.a.qty||{})[id])||0);
+
+function dateTxt(v){
+  if(!v) return "";
+  const [y,m,d] = v.split("-").map(Number);
+  return new Date(y,m-1,d).toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+const mqty = id => Math.max(0, parseInt((S.a.mqty||{})[id])||0);
+const optTxt = (s,id) => { const o = opts(s).find(o=>o.id===id); if(!o) return id;
+  if(s.mq && id==="Sí"){ const n=mqty(s.id); return "Sí × "+n+" ("+fmt(o.p*n)+")"; }
+  if(s.qty && o.p){ const n=qty(id); return o.t+" × "+n+" ("+fmt(o.p*n)+")"; }
+  if(s.qty && id!=="Ninguno") return o.t+" × "+qty(id);
+  return o.t+(o.p?" ("+fmt(o.p)+")":""); };
+
+function answer(s){
+  const v = S.a[s.id];
+  if(s.type==="date") return S.a.sinFecha ? "Aún sin definir" : dateTxt(v);
+  if(s.type==="links") return netsSel().map((n,i)=>n+": "+((S.a.links||{})[n]||"")).filter(x=>!/: $/.test(x)).join(", ");
+  if(s.type==="many") return (v||[]).map(id=>id==="otro"&&s.follow ? (S.a[s.follow.id]||"") : optTxt(s,id)).join(", ");
+  if(s.type==="one"){
+    if(isFollow(s,v)) return (s.id==="galumnos"||s.id==="lugar"||s.id==="morigen") ? optTxt(s,v)+": "+(S.a[s.follow.id]||"") : (S.a[s.follow.id]||"");
+    return optTxt(s,v);
+  }
+  return v||"";
+}
+const rPrice = n => n>=100 ? 11 : 15;
+const rImp = () => (S.a.extras||[]).includes("Retratos black and white") ? Math.max(0,parseInt(S.a.rimp)||0) : 0;
+const rows = () => { const r = visQ().filter(s=>s.label).map(s=>[val(s.label),answer(s)]); const n = shown(STEPS.find(s=>s.id==="extras")) ? rImp() : 0; if(n){ const i = r.findIndex(x=>x[0]==="Extras"); r.splice(i+1,0,["Impresión retratos", n+" fotos ("+fmt(n*rPrice(n))+")"]); } return r; };
+const netsSel = () => (S.a.mredes||[]).map(id=>id==="otro"?(S.a.mredesOtro||"Otra"):id);
+const who = () => ev()==="Boda" ? [S.a.nombre,S.a.novio].filter(x=>(x||"").trim()).join(" y ") : (S.a.nombre||"");
+
+const motivo = () => { const s = STEPS.find(s=>s.id==="motivo"); if(!shown(s)) return ""; const ids = opts(s).map(o=>o.id); return [[].concat(S.a.motivo||[]).filter(x=>ids.includes(x)).join(", "), (S.a.motivoTxt||"").trim()].filter(Boolean).join(". "); };
+function valid(){
+  const s = STEPS[S.i], v = S.a[s.id];
+  if(!s.type) return true;
+  if(s.type==="date") return !!S.a.sinFecha || !!v && v>=TODAY && v<="2035-12-31";
+  if(s.type==="links") return netsSel().some(n=>((S.a.links||{})[n]||"").trim());
+  if(s.note) return !!motivo();
+  if(s.type==="many"){ if(!(v||[]).length) return false; if(s.qty && v.some(id=>id!=="Ninguno"&&qty(id)<1)) return false; }
+  if(isFollow(s,v)) return !!(S.a[s.follow.id]||"").trim();
+  if(s.type==="many") return true;
+  if(s.mq && v==="Sí" && mqty(s.id)<1) return false;
+  return !!(v && String(v).trim());
+}
+
+function message(){
+  const n = who().trim();
+  const L = [n ? "¡Hola Efra! "+(/\s(y|e)\s/i.test(n)?"Somos ":"Soy ")+n+". "+(ev()==="Marca personal"?"Me interesa trabajar mi marca personal:":"Quiero cotizar mi evento:") : "¡Hola Efra! Quiero cotizar:",""];
+  for(const [k,v] of rows()) if(!["A nombre de","Novia","Novio"].includes(k)) L.push(k+": "+v);
+  const m = motivo(); if(m){ L.push(""); L.push((ev()==="Marca personal"?"Por qué es importante: ":"Lo que más me emociona: ")+m); }
+  return L.join("\n");
+}
+
+function gifts(){
+  if(ev()==="Marca personal") return "";
+  const e = ev(), items = [["Personalización del servicio","Planeamos juntos cada detalle de tu sesión y tu evento."]];
+  if(e==="Boda"||e==="XV"){
+    items.push(["Asesoramiento en el programa","Te ayudo a organizar los tiempos del día para que nada se pierda."]);
+    items.push([e==="Boda"?"Sesión pre-boda":"Sesión pre-XV","Antes de tu evento, para que llegues en confianza frente a la cámara."]);
+    items.push(["Tomas con drone","Vistas aéreas de tu evento, de regalo."]);
+  }
+  return `<div class="gifts"><h3>Ya incluido en tu servicio, sin costo extra</h3>
+    ${items.map(([b,t])=>`<div class="gift">${CHECK}<div><b>${b}</b><span>${t}</span></div></div>`).join("")}</div>`;
+}
+
+function render(){
+  const s = STEPS[S.i], vis = visQ(), n = vis.indexOf(s)+1;
+  $("prog").style.width = (s.id==="fin" ? 100 : s.type ? n/vis.length*100 : 0)+"%";
+  $("count").textContent = "";
+  $("back").style.visibility = S.i>0 ? "visible" : "hidden";
+  document.querySelector(".nav").style.display = s.id==="intro" ? "none" : "";
+  document.querySelector("header").style.visibility = s.id==="intro" ? "hidden" : "";
+  $("next").style.display = s.id==="fin" ? "none" : "";
+  $("next").textContent = s.id==="motivo" ? "Terminar" : "Continuar";
+  $("next").disabled = !valid();
+  $("stage").innerHTML = s.id==="intro" ? intro() : s.id==="fin" ? fin() : question(s, n, vis.length);
+  if(lastStep===S.i) $("stage").querySelector(".card")?.classList.add("still"); lastStep = S.i;
+  const f = s.note ? null : $("stage").querySelector("input,textarea");
+  if(f && matchMedia("(pointer:fine)").matches) f.focus();
+  persist();
+}
+
+function intro(){
+  return `<section class="card glass intro">
+    <div class="halo"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".6" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".6"/></svg><img src="logo.png" alt="Efraín González Fotografía"></div>
+    <h2>Cotiza tu evento</h2>
+    <p class="help" style="margin:12px auto 0;max-width:40ch">Responde unas preguntas y te mando una cotización hecha a tu medida.</p>
+    <p class="types">Marca personal · Bodas · XV años · Bautizos · Graduaciones</p>
+    ${SAVED?`<button class="btn go" type="button" id="resume">Seguir donde me quedé</button><br><button class="btn" type="button" id="start" style="margin-top:10px">Empezar de nuevo</button>`:`<button class="btn go" type="button" id="start">Empezar</button>`}
+    <p class="time">${SAVED?"Tus respuestas siguen guardadas en este dispositivo.":"Toma unos 2 minutos"}</p>
+  </section>`;
+}
+
+function question(s, n, total){
+  const v = S.a[s.id], help = val(s.help);
+  let body = "";
+  if(s.type==="text") body = `<input type="text" id="f-${s.id}" value="${esc(v)}" placeholder="${esc(s.ph)}" autocomplete="off">`;
+  if(s.type==="date") body = `<input type="date" id="f-${s.id}" value="${esc(v)}" min="${TODAY}" max="2035-12-31"><p class="small" id="dwarn" style="color:#ffb3b9">${v&&v<TODAY?"Esa fecha ya pasó. Revisa el año.":""}</p><button type="button" class="opt" id="nofecha" aria-pressed="${!!S.a.sinFecha}"><span class="k e">🗓️</span><span>Aún no tengo la fecha<small>No pasa nada, la vemos después</small></span></button>`;
+  if(s.type==="links") body = netsSel().map(n=>`<label class="lnk"><span>${esc(n)}</span><input type="text" data-l="${esc(n)}" value="${esc((S.a.links||{})[n])}" placeholder="@usuario o link" autocomplete="off"></label>`).join("") || `<p class="help">No elegiste redes en la pregunta anterior.</p>`;
+  if(s.type==="area") body = `<textarea id="f-${s.id}" placeholder="${esc(val(s.ph))}">${esc(v)}</textarea>`;
+  if(s.type==="one"||s.type==="many"){
+    const on = id => s.type==="many" ? (v||[]).includes(id) : v===id;
+    body = `<div class="opts">${opts(s).map((o,k)=>`<button type="button" class="opt" data-o="${esc(o.id)}" aria-pressed="${on(o.id)}"><span class="k${o.e?" e":""}">${o.e||o.k||String.fromCharCode(65+k)}</span><span>${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:""}</span>${o.p?`<span class="p">+${fmt(o.p)}${o.u?" "+o.u:""}</span>`:""}</button>`).join("")}</div>`;
+    if(s.mq && v==="Sí"){ const o=opts(s).find(o=>o.id==="Sí"), n=mqty(s.id); body += `<div class="qrow"><span>¿Cuántos?</span><div class="step2"><button type="button" class="pm" data-pm="-1" aria-label="Menos">−</button><input type="number" inputmode="numeric" min="1" data-mq="${s.id}" value="${n||1}"><button type="button" class="pm" data-pm="1" aria-label="Más">+</button></div><b id="mqsub">${fmt(o.p*(n||1))}</b></div>`; }
+    if(s.id==="extras" && (v||[]).includes("Retratos black and white")){ const n=rImp(); body += `<div class="qrow"><span>Impresión de retratos<small style="display:block;font-size:13px;color:var(--mute)">Opcional · $15 c/u, o $11 c/u desde 100 fotos</small></span><label>Fotos <input type="number" inputmode="numeric" min="0" data-rq="1" value="${n||""}" placeholder="0"></label><b id="rsub">${fmt(n*rPrice(n))}</b></div>`; }
+    if(s.qty) body += (v||[]).filter(id=>id!=="Ninguno").map(id=>{const o=opts(s).find(o=>o.id===id);if(!o)return "";return `<div class="qrow"><span>${esc(o.t)}</span><label>Piezas <input type="number" inputmode="numeric" min="1" id="q-${id.replace(/\W/g,"_")}" data-q="${esc(id)}" value="${qty(id)||""}" placeholder="0"></label>${o.p?`<b>${fmt(o.p*qty(id))}</b>`:""}</div>`;}).join("");
+    if(s.note) body += `<div class="follow"><textarea id="f-motivoTxt" style="min-height:84px" aria-label="Cuéntame más" placeholder="¿Quieres contarme más? (opcional)">${esc(S.a.motivoTxt)}</textarea></div>`;
+    if(isFollow(s,v)) body += `<div class="follow"><input type="text" id="f-${s.follow.id}" value="${esc(S.a[s.follow.id])}" placeholder="${esc(s.follow.ph)}"></div>`;
+  }
+  return `<section class="card glass">
+    <span class="step">Pregunta ${n} de ${total}</span>
+    <h2>${esc(val(s.q))}</h2>
+    ${s.night?NIGHT:""}
+    ${help?`<p class="help">${esc(help)}</p>`:""}
+    ${body}
+    ${s.link?`<a class="more" href="${s.link[0]}" target="_blank" rel="noopener">${esc(s.link[1])} ↗</a>`:""}
+  </section>`;
+}
+
+function fin(){
+  const wa = "https://wa.me/"+WA+"?text="+encodeURIComponent(message());
+  return `<section class="card glass final">
+    <h2>¡Listo${who()?", "+esc(who()):""}!</h2>
+    <p class="help">${ev()==="Marca personal" ? "Envíame tus respuestas por WhatsApp. Las reviso y te propongo el plan que mejor le quede a tu negocio." : S.a.sinFecha ? "Envíame tus respuestas por WhatsApp y te mando tu cotización personalizada. Cuando tengas la fecha, reviso que esté disponible." : "Envíame tus respuestas por WhatsApp. Reviso que tu fecha esté disponible y te mando tu cotización personalizada."}</p>
+    ${gifts()}
+    <h3>Tus respuestas</h3>
+    <ul class="list">${rows().map(([k,v])=>`<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join("")}</ul>
+    <a class="btn go" href="${wa}" target="_blank" rel="noopener" style="width:100%">Enviar por WhatsApp</a>
+    <p class="small" id="copied">¿No se abre WhatsApp? <button type="button" id="copy" style="background:none;border:0;padding:0;text-decoration:underline">Copia tus respuestas</button> y mándalas al ${WA_SHOW}.</p>
+  </section>`;
+}
+
+function go(d){
+  if(d>0 && !valid()) return;
+  let i = S.i;
+  do { i = Math.max(0, Math.min(STEPS.length-1, i+d)); } while(!shown(STEPS[i]) && i>0 && i<STEPS.length-1);
+  S.i = i; render(); scrollTo({top:0});
+}
+$("next").addEventListener("click", ()=>go(1));
+$("back").addEventListener("click", ()=>go(-1));
+
+$("stage").addEventListener("click", async e=>{
+  if(e.target.id==="start"){ SAVED=null; S={i:0,a:{},v:5}; try{ localStorage.removeItem(KEY); }catch(err){} go(1); return; }
+  if(e.target.id==="resume"){ S=SAVED; SAVED=null; const k=STEPS.findIndex(s=>s.id==="fecha"); if(S.i>k && shown(STEPS[k]) && !S.a.sinFecha && !(S.a.fecha>=TODAY)) S.i=k; render(); scrollTo({top:0}); return; }
+  if(e.target.closest("#nofecha")){ S.a.sinFecha=true; S.a.fecha=""; render(); setTimeout(()=>go(1),260); return; }
+  const pm = e.target.closest(".pm");
+  if(pm){ const s=STEPS[S.i]; S.a.mqty ||= {}; S.a.mqty[s.id] = Math.max(1, mqty(s.id)+(+pm.dataset.pm)); const inp=document.querySelector("[data-mq]"); if(inp) inp.value=S.a.mqty[s.id]; const o=opts(s).find(o=>o.id==="Sí"); $("mqsub").textContent=fmt(o.p*mqty(s.id)); $("next").disabled=!valid(); persist(); return; }
+  const b = e.target.closest(".opt");
+  if(b){
+    const s = STEPS[S.i], id = b.dataset.o;
+    if(s.type==="many"){
+      let x = (S.a[s.id]||[]).slice(); const k = x.indexOf(id);
+      if(k>=0) x.splice(k,1); else if(id==="Ninguno") x=["Ninguno"]; else { x = x.filter(y=>y!=="Ninguno"); x.push(id); }
+      if(s.qty){ S.a.qty ||= {}; for(const y of x) if(y!=="Ninguno" && !S.a.qty[y]) S.a.qty[y]=1; }
+      S.a[s.id] = x; render();
+    } else { S.a[s.id] = id; if(s.mq && id==="Sí"){ S.a.mqty ||= {}; if(!S.a.mqty[s.id]) S.a.mqty[s.id]=1; } render(); if(!isFollow(s,id) && !(s.mq && id==="Sí")) setTimeout(()=>go(1),260); }
+  }
+  if(e.target.id==="copy"){
+    try{ await navigator.clipboard.writeText(message()); $("copied").textContent="Respuestas copiadas. Pégalas en WhatsApp al "+WA_SHOW+"."; }
+    catch(err){ $("copied").textContent="No se pudo copiar. Escríbeme al "+WA_SHOW+"."; }
+  }
+});
+$("stage").addEventListener("input", e=>{
+  if(e.target.dataset?.q){ S.a.qty ||= {}; S.a.qty[e.target.dataset.q] = e.target.value; const r=e.target.closest(".qrow")?.querySelector("b"); const s=STEPS[S.i]; const o=opts(s).find(o=>o.id===e.target.dataset.q); if(r&&o) r.textContent=fmt(o.p*qty(o.id)); $("next").disabled=!valid(); persist(); return; }
+  if(e.target.dataset?.mq){ S.a.mqty ||= {}; S.a.mqty[e.target.dataset.mq] = e.target.value; const s=STEPS[S.i], o=opts(s).find(o=>o.id==="Sí"); $("mqsub").textContent = fmt(o.p*mqty(s.id)); $("next").disabled=!valid(); persist(); return; }
+  if(e.target.dataset?.rq){ S.a.rimp = e.target.value; const n=rImp(); $("rsub").textContent = fmt(n*rPrice(n)); persist(); return; }
+  if(e.target.dataset?.l){ S.a.links ||= {}; S.a.links[e.target.dataset.l]=e.target.value; $("next").disabled=!valid(); persist(); return; }
+  const id=(e.target.id||"").replace(/^f-/,""); if(!id) return;
+  S.a[id]=e.target.value; $("next").disabled=!valid();
+  if(e.target.type==="date"){ if(e.target.value && S.a.sinFecha){ S.a.sinFecha=false; $("nofecha")?.setAttribute("aria-pressed","false"); $("next").disabled=!valid(); } const w=$("dwarn"), x=e.target.value; if(w) w.textContent = x && x.slice(0,4)>="1900" && x<TODAY ? "Esa fecha ya pasó. Revisa el año." : ""; }
+  persist();
+});
+addEventListener("keydown", e=>{
+  const s=STEPS[S.i];
+  if(e.key==="Enter" && e.target.tagName!=="TEXTAREA" && s.type!=="area" && s.id!=="fin" && !e.target.closest?.("a,button")){ e.preventDefault(); go(1); return; }
+  if((s.type==="one"||s.type==="many") && /^[a-h]$/i.test(e.key) && !/INPUT|TEXTAREA/.test(e.target.tagName))
+    document.querySelectorAll(".opt")[e.key.toLowerCase().charCodeAt(0)-97]?.click();
+});
+function start(d){ if(d && typeof d.i==="number" && d.a && d.v===5){ S=d; } else SAVED=readSaved(); S.v=5; render(); }
+start({});
+}
+</script>
+</body>
+</html>
