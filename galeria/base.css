@@ -1,0 +1,10 @@
+:root{color-scheme:dark;--mute:rgba(255,255,255,.72);--line:rgba(255,255,255,.18)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color:#fff;font:17px/1.5 Jost,system-ui,sans-serif;min-height:100vh;overflow-x:clip;background:#0a0103}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(80% 45% at 0 0,#a80f1f,transparent 65%),radial-gradient(70% 40% at 100% 100%,#5c0818,transparent 65%),linear-gradient(170deg,#22030a,#070102 60%,#000)}
+h1,h2,p{margin:0}h1,h2{font-weight:500;line-height:1.1}
+button,input,textarea,select{font:inherit;color:inherit}:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.glass{background:linear-gradient(150deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid var(--line);border-radius:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.35)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;text-decoration:none;cursor:pointer}
+.btn.go{background:#fff;color:#7a0a1e;border-color:#fff;font-weight:600}.btn:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

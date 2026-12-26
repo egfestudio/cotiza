@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis galerías EGF</title><meta name="robots" content="noindex"><meta name="theme-color" content="#22030a"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com">
+<link rel="icon" href="../../icono.png"><link rel="apple-touch-icon" href="../../icono.png"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="../base.css">
+<style>
+main{max-width:640px;margin:0 auto;padding:24px 16px 60px;display:grid;gap:18px}header{display:flex;gap:14px;align-items:center}header img{width:58px}h1{font-size:32px}h2{font-size:22px}
+section{padding:22px;display:grid;gap:14px}label{display:grid;gap:6px;color:var(--mute);font-size:15px}
+input,textarea,select{width:100%;min-height:48px;padding:11px 14px;font-size:17px;color:#fff;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.3)}select option{color:#000}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button[aria-pressed=true]{background:#fff;color:#7a0a1e;font-weight:600}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}.th button{position:relative;padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;aspect-ratio:1;background:rgba(255,255,255,.08);cursor:pointer}.th img{width:100%;height:100%;object-fit:cover;display:block}.th button:first-child{border-color:#fff}
+.note{font-size:14px;color:var(--mute)}.st{min-height:24px;font-weight:500}.g{padding:14px 0;border-top:1px solid var(--line);display:grid;gap:10px}.row{display:flex;flex-wrap:wrap;gap:8px}.row .btn{min-height:44px;padding:0 16px;font-size:15px}ol{margin:0;padding-left:22px;display:grid;gap:8px}ol a{color:#fff}progress{width:100%;accent-color:#d3202f}
+</style></head><body><main><header><img src="../../icono.png" alt=""><div><h1>Mis galerías</h1><p class="note">Este panel es solo tuyo.</p></div></header>
+<section class="glass" id="login" hidden><h2>Conecta tu GitHub, una sola vez</h2>
+<ol><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=Galeria-EGF&description=Subir+fotos+a+mis+galerias&target_name=egfestudio&expires_in=365&contents=write">Crear mi llave en GitHub ↗</a></li><li>En <b>Repository access</b> elige <b>Only select repositories</b> y marca <b>cotiza</b>.</li><li>Baja y toca <b>Generate token</b>. Cópiala.</li><li>Pégala aquí. Si tu cel te ofrece guardar la contraseña, dile que sí.</li></ol>
+<form id="lf"><input name="username" autocomplete="username" value="galerias-egf" hidden><label>Tu llave<input type="password" id="tk" autocomplete="current-password" placeholder="github_pat_…" required></label><p class="st" id="ls" role="status"></p><button class="btn go">Entrar</button></form></section>
+<section class="glass" id="nueva" hidden><h2>Nueva galería</h2>
+<div class="seg"><button class="btn" type="button" data-t="cliente" aria-pressed="true">Para un cliente</button><button class="btn" type="button" data-t="area" aria-pressed="false">Por área</button></div>
+<label id="ln">Nombre del cliente<input id="nom" maxlength="60" placeholder="Ana y Luis"></label>
+<label id="la" hidden>Área<select id="area"><option>Bodas</option><option>XV años</option><option>Bautizos</option><option>Graduaciones</option><option>Marca personal</option><option>Sesiones de pareja</option><option>Retratos</option></select></label>
+<label>Mensaje (opcional)<textarea id="msj" rows="2" maxlength="300" placeholder="Aquí les dejo un adelanto de su día…"></textarea></label>
+<input type="file" id="fs" accept="image/*" multiple hidden><button class="btn" type="button" id="pick">Elegir fotos</button><div class="th" id="th"></div><p class="note" id="tn">Hasta 60 fotos por galería.</p>
+<progress id="pg" max="1" value="0" hidden></progress><p class="st" id="s" role="status"></p><button class="btn go" type="button" id="crear">Crear galería de 15 días</button></section>
+<section class="glass" id="lista" hidden><h2>Galerías activas</h2><div id="ls2"></div><button class="btn" type="button" id="salir">Cerrar sesión en este equipo</button></section></main>
+<script src="../crypto.js"></script><script src="panel.js"></script></body></html>
