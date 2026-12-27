@@ -18,9 +18,9 @@ h1{font-size:clamp(42px,10vw,88px);text-wrap:balance;overflow-wrap:anywhere}.msg
 .end{text-align:center;padding:56px 20px 72px;display:grid;gap:16px;justify-items:center}.end h2{font-size:30px}
 .aviso{max-width:460px;margin:14vh auto 0;padding:36px 26px;text-align:center;display:grid;gap:14px;justify-items:center}.aviso img{width:96px}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(5,0,1,.96)}
-dialog img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;touch-action:pan-y pinch-zoom}dialog img.ya{animation:ver .35s ease both}@keyframes ver{from{opacity:0}to{opacity:1}}
+dialog img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;touch-action:pan-y pinch-zoom}dialog{overflow:hidden}dialog[open]::backdrop{background:rgba(5,0,1,.6)}
 dialog button{position:absolute;z-index:2;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);font-size:24px;cursor:pointer}
 #x{top:16px;right:16px}#p{left:12px;top:calc(50% - 25px)}#n{right:12px;top:calc(50% - 25px)}#c{position:absolute;z-index:2;bottom:18px;width:100%;text-align:center;color:var(--mute)}
 </style></head><body><main id="m"><section class="glass aviso"><img src="../icono.png" alt=""><p>Abriendo tu galería…</p></section></main>
 <dialog id="d" aria-label="Foto"><img id="g" alt=""><button id="x" aria-label="Cerrar">×</button><button id="p" aria-label="Anterior">‹</button><button id="n" aria-label="Siguiente">›</button><p id="c"></p></dialog>
-<script src="crypto.js"></script><script src="ver.js?v=2"></script></body></html>
+<script src="crypto.js"></script><script src="ver.js?v=3"></script></body></html>

@@ -30,9 +30,17 @@ async function main(){
   const end = el("section","end"), a = el("a","btn go");
   if(M.tipo==="area"){ end.append(el("h2","","¿Te gustaría verte así?")); a.textContent="Contratar"; a.href="../"; } else { end.append(el("h2","","¿Qué te parecieron?")); a.textContent="Escribirle a Efra"; a.href=WA; }
   end.append(a); $("m").replaceChildren(hero, box, end);
-  let cur=0; const ver = async i => { cur=(i+N)%N; const c=cur; $("c").textContent=(c+1)+" de "+N; $("g").classList.remove("ya"); if(!$("d").open) $("d").showModal(); try{ const u=await foto(orden[c]); if(c===cur){ $("g").src=u; void $("g").offsetWidth; $("g").classList.add("ya"); } foto(orden[(c+1)%N]).catch(()=>{}); }catch(e){ if(c===cur) $("c").textContent="No cargó esta foto. Revisa tu internet."; } };
-  $("x").onclick=()=>$("d").close(); $("p").onclick=()=>ver(cur-1); $("n").onclick=()=>ver(cur+1); $("d").onclose=()=>$("g").removeAttribute("src");
-  $("d").onkeydown=e=>{ if(e.key==="ArrowLeft") ver(cur-1); if(e.key==="ArrowRight") ver(cur+1); };
-  let x0=null; $("d").addEventListener("touchstart",e=>{ x0=e.touches.length===1?e.touches[0].clientX:null; },{passive:true}); $("d").addEventListener("touchend",e=>{ if(x0===null) return; const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>50 && !(window.visualViewport?.scale>1.05)) ver(cur+(d<0?1:-1)); x0=null; });
+  // Al pasar de foto: la que se va sale hacia un lado y la nueva entra por el otro, siguiendo la dirección
+  let cur=0; const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const ver = async (i,dir=0) => { cur=(i+N)%N; const c=cur, g=$("g"); $("c").textContent=(c+1)+" de "+N; if(!$("d").open) $("d").showModal();
+    try{ const u=await foto(orden[c]); const pre=new Image(); pre.src=u; await pre.decode().catch(()=>{}); if(c!==cur || !$("d").open) return;
+      $("d").querySelectorAll(".sale").forEach(x=>x.remove()); const op={duration:quieto?250:480,easing:"cubic-bezier(.25,.7,.25,1)",fill:"both"}, mv=dir&&!quieto?dir*Math.min(innerWidth*.6,520):0;
+      if(g.getAttribute("src") && dir){ const s=g.cloneNode(); s.removeAttribute("id"); s.className="sale"; s.alt=""; g.before(s); s.animate([{opacity:1,transform:"none"},{opacity:0,transform:`translateX(${-mv}px) scale(.96)`}],op).onfinish=()=>s.remove(); }
+      g.src=u; g.getAnimations().forEach(x=>x.cancel()); g.animate([{opacity:0,transform:dir?`translateX(${mv}px) scale(.96)`:quieto?"none":"scale(.9)"},{opacity:1,transform:"none"}],{...op,fill:"none"});
+      foto(orden[(c+1)%N]).catch(()=>{}); foto(orden[(c-1+N)%N]).catch(()=>{});
+    }catch(e){ if(c===cur) $("c").textContent="No cargó esta foto. Revisa tu internet."; } };
+  $("x").onclick=()=>$("d").close(); $("p").onclick=()=>ver(cur-1,-1); $("n").onclick=()=>ver(cur+1,1); $("d").onclose=()=>$("g").removeAttribute("src");
+  $("d").onkeydown=e=>{ if(e.key==="ArrowLeft") ver(cur-1,-1); if(e.key==="ArrowRight") ver(cur+1,1); };
+  let x0=null; $("d").addEventListener("touchstart",e=>{ x0=e.touches.length===1?e.touches[0].clientX:null; },{passive:true}); $("d").addEventListener("touchend",e=>{ if(x0===null) return; const d=e.changedTouches[0].clientX-x0; if(Math.abs(d)>50 && !(window.visualViewport?.scale>1.05)) ver(cur+(d<0?1:-1),d<0?1:-1); x0=null; });
 }
 main(); addEventListener("hashchange",()=>location.reload());
