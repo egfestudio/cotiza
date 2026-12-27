@@ -6,20 +6,21 @@
 <link rel="icon" href="../icono.png"><link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet"><link rel="stylesheet" href="base.css">
 <style>
 .hero{position:relative;min-height:88svh;display:grid;align-content:end;justify-items:center;text-align:center;padding:96px 20px 44px;overflow:hidden}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.hero .bg.on{opacity:1}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s}.hero .bg.on{opacity:1;animation:zoom 14s ease-out both}@keyframes zoom{from{transform:scale(1.07)}to{transform:none}}
+.hero h1,.hero .msg,.hero .time{animation:sube .9s cubic-bezier(.2,.7,.2,1) both}.hero .msg{animation-delay:.12s}.hero .time{animation-delay:.24s}@keyframes sube{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,2,6,.55),transparent 30%,rgba(10,1,3,.25) 50%,#0a0103)}
 .hero>*:not(.bg){position:relative;z-index:1}.hero .logo{position:absolute!important;top:24px;width:84px}
 h1{font-size:clamp(42px,10vw,88px);text-wrap:balance;overflow-wrap:anywhere}.msg{max-width:36em;margin:14px 0 0;color:rgba(255,255,255,.88);white-space:pre-line}
 .time{margin-top:20px;padding:8px 18px;border-radius:99px;font-size:15px;background:rgba(0,0,0,.45);border:1px solid var(--line)}
-.fotos{display:flex;gap:10px;max-width:1400px;margin:0 auto;padding:10px}.col{flex:1;display:grid;gap:10px;align-content:start}
-.f{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.07);cursor:zoom-in}
-.f img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.f img.on{opacity:1}
+.fotos{--g:8px;display:grid;gap:var(--g);max-width:1120px;margin:0 auto;padding:10px}.b{display:flex;gap:var(--g);align-items:flex-start}.b.r{flex-direction:row-reverse}.col{display:grid;gap:var(--g)}
+.f{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.06);cursor:zoom-in;transform:translateY(22px);transition:transform .9s cubic-bezier(.2,.7,.2,1)}.f.on{transform:none}
+.f img{display:block;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 1.3s cubic-bezier(.2,.7,.2,1)}.f.on img{opacity:1;transform:none}@media(hover:hover){.f.on:hover img{transform:scale(1.025)}}
 .end{text-align:center;padding:56px 20px 72px;display:grid;gap:16px;justify-items:center}.end h2{font-size:30px}
 .aviso{max-width:460px;margin:14vh auto 0;padding:36px 26px;text-align:center;display:grid;gap:14px;justify-items:center}.aviso img{width:96px}
 dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:rgba(5,0,1,.96)}
-dialog img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;touch-action:pan-y pinch-zoom}
+dialog img{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;touch-action:pan-y pinch-zoom}dialog img.ya{animation:ver .35s ease both}@keyframes ver{from{opacity:0}to{opacity:1}}
 dialog button{position:absolute;z-index:2;width:50px;height:50px;border-radius:50%;border:1px solid var(--line);background:rgba(0,0,0,.5);font-size:24px;cursor:pointer}
 #x{top:16px;right:16px}#p{left:12px;top:calc(50% - 25px)}#n{right:12px;top:calc(50% - 25px)}#c{position:absolute;z-index:2;bottom:18px;width:100%;text-align:center;color:var(--mute)}
 </style></head><body><main id="m"><section class="glass aviso"><img src="../icono.png" alt=""><p>Abriendo tu galería…</p></section></main>
 <dialog id="d" aria-label="Foto"><img id="g" alt=""><button id="x" aria-label="Cerrar">×</button><button id="p" aria-label="Anterior">‹</button><button id="n" aria-label="Siguiente">›</button><p id="c"></p></dialog>
-<script src="crypto.js"></script><script src="ver.js"></script></body></html>
+<script src="crypto.js"></script><script src="ver.js?v=2"></script></body></html>
