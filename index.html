@@ -162,10 +162,10 @@ const ev = () => S.a.evento;                    // Boda, XV, Bautizo, Graduacion
 const is = (...k) => () => k.includes(ev());
 const NO = {id:"Ninguno", t:"No, gracias"};
 
-// Precios de boda de la hoja "Paquetes 2027" (28 dic 2026). Si cambian allá, cambiarlos aquí.
+// Precios de boda y XV, de la hoja "Paquetes 2027" (28 dic 2026). Si cambian allá, cambiarlos aquí.
 const BASE = {"Maquillaje":18000,"Getting ready":18000,"Misa":13000,"Sesión de fotos":13000,"Solo la fiesta":9000}, VIDEO = 5000, MEMORIA = 450, HORA = 900;
 const redondo = n => { const c=n%1000; return n-c+(c>=200&&c<=500?500:c>=700&&c<=900?900:c); };
-const aprox = t => ev()==="Boda" && /fotograf/i.test(S.a.servicio||"") ? "≈ $"+redondo(BASE[t]+(/video/i.test(S.a.servicio)?VIDEO+MEMORIA:0)).toLocaleString("en-US") : "";
+const aprox = t => ["Boda","XV"].includes(ev()) && /fotograf/i.test(S.a.servicio||"") ? "≈ $"+redondo(BASE[t]+(/video/i.test(S.a.servicio)?VIDEO+MEMORIA:0)).toLocaleString("en-US") : "";
 const STEPS = [
   {id:"intro"},
   {id:"evento", label:"Evento", q:"¿Qué quieres cotizar?", type:"one", opts:[
