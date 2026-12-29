@@ -82,9 +82,9 @@ textarea{min-height:130px;resize:vertical;font-size:18px}
 .btn.go{background:#fff;color:#7a0a1e;border-color:#fff;font-weight:600}
 .btn[disabled]{opacity:.4;cursor:default}
 .hint{font-size:13px;color:var(--mute)}
-.intro{text-align:center;padding-block:clamp(34px,7vw,56px)}
-.halo{position:relative;width:min(250px,60vw);aspect-ratio:1;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
-.halo img{width:72%;height:auto;display:block}
+.portada header{display:none}.portada .app{grid-template-rows:1fr}.types span{display:block}.intro{text-align:center;padding-block:clamp(24px,4.5vh,48px)}
+.halo{position:relative;width:min(220px,52vw,28vh);aspect-ratio:1;margin:0 auto 10px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.16),rgba(255,255,255,0) 68%)}
+.halo img{width:66%;height:auto;display:block}.intro .foto{display:block;width:min(170px,42vw);height:auto;margin:0 auto 18px}
 .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 40s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .intro h2{font-size:clamp(40px,8vw,56px);font-weight:400}
@@ -162,6 +162,10 @@ const ev = () => S.a.evento;                    // Boda, XV, Bautizo, Graduacion
 const is = (...k) => () => k.includes(ev());
 const NO = {id:"Ninguno", t:"No, gracias"};
 
+// Precios de boda de la hoja "Paquetes 2027" (28 dic 2026). Si cambian allá, cambiarlos aquí.
+const BASE = {"Maquillaje":18000,"Getting ready":18000,"Misa":13000,"Sesión de fotos":13000,"Solo la fiesta":9000}, VIDEO = 5000, MEMORIA = 450, HORA = 900;
+const redondo = n => { const c=n%1000; return n-c+(c>=200&&c<=500?500:c>=700&&c<=900?900:c); };
+const aprox = t => ev()==="Boda" && /fotograf/i.test(S.a.servicio||"") ? "≈ $"+redondo(BASE[t]+(/video/i.test(S.a.servicio)?VIDEO+MEMORIA:0)).toLocaleString("en-US") : "";
 const STEPS = [
   {id:"intro"},
   {id:"evento", label:"Evento", q:"¿Qué quieres cotizar?", type:"one", opts:[
@@ -202,9 +206,10 @@ const STEPS = [
 
   // ---- Boda y XV
   {id:"inicio", only:is("Boda","XV"), label:"Desde", q:"¿Desde qué momento empezamos a tomar fotos?", type:"one",
-    opts:[{id:"Maquillaje",t:"Maquillaje"},{id:"Getting ready",t:"Getting ready"},{id:"Misa",t:"Misa"},{id:"Sesión de fotos",t:"Sesión de fotos"},{id:"Solo la fiesta",t:"Solo la fiesta"}]},
+    help:()=>aprox("Maquillaje") ? "Precio aproximado "+(/video/i.test(S.a.servicio)?"con fotografía y video":"de fotografía")+", en Hidalgo del Parral y sin extras. En tu cotización te lo confirmo." : "",
+    opts:()=>[["Maquillaje","Día completo, unas 12 horas"],["Getting ready","Día completo, unas 12 horas"],["Misa","De la misa a la fiesta, unas 8 horas"],["Sesión de fotos","De la sesión a la fiesta"],["Solo la fiesta","Unas 5 horas"]].map(([t,s])=>({id:t,t,s,c:aprox(t)}))},
   {id:"cierre", only:is("Boda","XV"), label:"Hasta", q:"¿Necesitas que nos quedemos después de las 12?", night:true, type:"one", opts:[
-    {id:"Hasta las 12 am",t:"No, hasta las 12 está bien"},{id:"Hasta la 1 am",t:"Hasta la 1 am"},{id:"Hasta las 2 am",t:"Hasta las 2 am"},{id:"otra",t:"Otra hora"}],
+    {id:"Hasta las 12 am",t:"No, hasta las 12 está bien"},{id:"Hasta la 1 am",t:"Hasta la 1 am",c:"+"+fmt(HORA)},{id:"Hasta las 2 am",t:"Hasta las 2 am",c:"+"+fmt(HORA*2)},{id:"otra",t:"Otra hora",c:fmt(HORA)+" por hora"}],
     follow:{when:"otra",id:"cierreOtro",ph:"¿Hasta qué hora?"}},
   {id:"book", mq:"books", only:is("Boda","XV"), label:"Book", q:"¿Te gustaría nuestro Book?", help:"Un álbum impreso con tus mejores fotos.", link:[BOOK_URL,"Ver ejemplos del Book"], type:"one",
     opts:[{id:"Sí",t:"Sí, me interesa",s:"Álbum impreso con tus mejores fotos",p:2500},{id:"No",t:"Por ahora no"}]},
@@ -349,7 +354,7 @@ function render(){
   $("count").textContent = "";
   $("back").style.visibility = S.i>0 ? "visible" : "hidden";
   document.querySelector(".nav").style.display = s.id==="intro" ? "none" : "";
-  document.querySelector("header").style.visibility = s.id==="intro" ? "hidden" : "";
+  document.body.classList.toggle("portada", s.id==="intro");
   $("next").style.display = s.id==="fin" ? "none" : "";
   $("next").textContent = s.id==="motivo" ? "Terminar" : "Continuar";
   $("next").disabled = !valid();
@@ -362,10 +367,10 @@ function render(){
 
 function intro(){
   return `<section class="card glass intro">
-    <div class="halo"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".6" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".6"/></svg><img src="logo.png" alt="Efraín González Fotografía"></div>
+    <div class="halo"><svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="none" stroke="rgba(255,255,255,.35)" stroke-width=".6" stroke-dasharray="2 6"/><circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".6"/></svg><img src="icono.png" alt="Efraín González Fotografía"></div><img class="foto" src="fotografia.png" alt="">
     <h2>Cotiza tu evento</h2>
     <p class="help" style="margin:12px auto 0;max-width:40ch">Responde unas preguntas y te mando una cotización hecha a tu medida.</p>
-    <p class="types">Marca personal · Bodas · XV años · Bautizos · Graduaciones</p>
+    <p class="types"><span>Marca personal · Bodas · XV años</span> <span>Bautizos · Graduaciones</span></p>
     ${SAVED?`<button class="btn go" type="button" id="resume">Seguir donde me quedé</button><br><button class="btn" type="button" id="start" style="margin-top:10px">Empezar de nuevo</button>`:`<button class="btn go" type="button" id="start">Empezar</button>`}
     <p class="time">${SAVED?"Tus respuestas siguen guardadas en este dispositivo.":"Toma unos 2 minutos"}</p>
   </section>`;
@@ -380,7 +385,7 @@ function question(s, n, total){
   if(s.type==="area") body = `<textarea id="f-${s.id}" placeholder="${esc(val(s.ph))}">${esc(v)}</textarea>`;
   if(s.type==="one"||s.type==="many"){
     const on = id => s.type==="many" ? (v||[]).includes(id) : v===id;
-    body = `<div class="opts">${opts(s).map((o,k)=>`<button type="button" class="opt" data-o="${esc(o.id)}" aria-pressed="${on(o.id)}"><span class="k${o.e?" e":""}">${o.e||o.k||String.fromCharCode(65+k)}</span><span>${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:""}</span>${o.p?`<span class="p">+${fmt(o.p)}${o.u?" "+o.u:""}</span>`:""}</button>`).join("")}</div>`;
+    body = `<div class="opts">${opts(s).map((o,k)=>`<button type="button" class="opt" data-o="${esc(o.id)}" aria-pressed="${on(o.id)}"><span class="k${o.e?" e":""}">${o.e||o.k||String.fromCharCode(65+k)}</span><span>${esc(o.t)}${o.s?`<small>${esc(o.s)}</small>`:""}</span>${o.c?`<span class="p">${o.c}</span>`:""}${o.p?`<span class="p">+${fmt(o.p)}${o.u?" "+o.u:""}</span>`:""}</button>`).join("")}</div>`;
     if(s.mq && v==="Sí"){ const o=opts(s).find(o=>o.id==="Sí"), n=mqty(s.id); body += `<div class="qrow"><span>¿Cuántos?</span><div class="step2"><button type="button" class="pm" data-pm="-1" aria-label="Menos">−</button><input type="number" inputmode="numeric" min="1" data-mq="${s.id}" value="${n||1}"><button type="button" class="pm" data-pm="1" aria-label="Más">+</button></div><b id="mqsub">${fmt(o.p*(n||1))}</b></div>`; }
     if(s.id==="extras" && (v||[]).includes("Retratos black and white")){ const n=rImp(); body += `<div class="qrow"><span>Impresión de retratos<small style="display:block;font-size:13px;color:var(--mute)">Opcional · $15 c/u, o $11 c/u desde 100 fotos</small></span><label>Fotos <input type="number" inputmode="numeric" min="0" data-rq="1" value="${n||""}" placeholder="0"></label><b id="rsub">${fmt(n*rPrice(n))}</b></div>`; }
     if(s.qty) body += (v||[]).filter(id=>id!=="Ninguno").map(id=>{const o=opts(s).find(o=>o.id===id);if(!o)return "";return `<div class="qrow"><span>${esc(o.t)}</span><label>Piezas <input type="number" inputmode="numeric" min="1" id="q-${id.replace(/\W/g,"_")}" data-q="${esc(id)}" value="${qty(id)||""}" placeholder="0"></label>${o.p?`<b>${fmt(o.p*qty(id))}</b>`:""}</div>`;}).join("");
